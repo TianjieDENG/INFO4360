@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Setup &middot; INFO 4360</title>
+<title>Setup &middot; Complex Data Analytics</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23a8681f'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' fill='white' text-anchor='middle'%3Ea%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@400;500;600;700&family=Public+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="style.css">
@@ -280,7 +280,7 @@
 <body>
 
 <header class="site-header">
-  <a class="brand" href="index.html">INFO 4360</a>
+  <a class="brand" href="index.html">Complex Data Analytics</a>
   <nav class="site-nav">
     <a href="index.html">Home</a>
     <a href="approach.html">Approach</a>
@@ -291,7 +291,7 @@
 </header>
 
 <header class="topbar">
-  <div class="brand">INFO 4360 <span>&middot; Environment Setup</span></div>
+  <div class="brand">Complex Data Analytics <span>&middot; Environment Setup</span></div>
   <div class="controls">
     <div class="progress" id="progress">0 / 6 done</div>
     <div class="ostoggle" role="group" aria-label="Choose your operating system">
@@ -436,18 +436,18 @@
         <p class="skip-note">Tentatively, this is the assistant you'll use for weekly homework &mdash; start now, since student verification can take a day or two. We may switch to Claude Code later in the quarter.</p>
         <ol>
           <li>If you don't already have one, create a GitHub account at <strong>github.com</strong> using a <strong>permanent personal email</strong> (Gmail, Outlook, etc.) &mdash; this becomes your account's primary login and lasts beyond your student email.</li>
-          <li>Once created, add your <strong>student email as a secondary email</strong> in <strong>github.com/settings/emails</strong>.</li>
+          <li>Once created, add your <strong>student email as a secondary email</strong> in <strong>github.com/settings/emails</strong>. <em>Already have an account that uses your student email?</em> Keep it: add a personal email on the same page and set it as your <strong>primary</strong>, so you don't lose access to the account when your student email expires.</li>
           <li>Apply for the <strong>GitHub Student Developer Pack</strong> at <strong>education.github.com/pack</strong> using your student email and enrollment proof. You can verify with your secondary email.</li>
           <li>Once approved, Copilot Pro does not turn on automatically. Open the email with the approval, click the <strong>Student Development Pack</strong> link in the email, and follow the instructions to claim your student plan. Then go to <strong>github.com/settings/copilot</strong> and confirm your plan has changed to <strong>Copilot Student</strong>.</li>
         </ol>
         <div class="os-block" data-os="win">
-          <ol start="4">
+          <ol start="5">
             <li>In VS Code, open the Extensions view (<kbd>Ctrl+Shift+X</kbd>) and install <strong>"GitHub Copilot"</strong> and <strong>"GitHub Copilot Chat"</strong> (publisher: GitHub).</li>
             <li>Sign in when prompted &mdash; bottom-right notification, or Command Palette &rarr; "GitHub Copilot: Sign in."</li>
           </ol>
         </div>
         <div class="os-block" data-os="mac">
-          <ol start="4">
+          <ol start="5">
             <li>In VS Code, open the Extensions view (<kbd>&#8984;&#8679;X</kbd>) and install <strong>"GitHub Copilot"</strong> and <strong>"GitHub Copilot Chat"</strong> (publisher: GitHub).</li>
             <li>Sign in when prompted &mdash; bottom-right notification, or Command Palette &rarr; "GitHub Copilot: Sign in."</li>
           </ol>
@@ -490,9 +490,12 @@
           </ol>
         </div>
         <p class="verify-label">Set your identity (one time)</p>
-        <p class="verify-help">Paste both lines into the terminal. Use the name and email you want stamped on your commits &mdash; the email should be one attached to your GitHub account.</p>
+        <p class="verify-help">Paste both lines into the terminal, with your own name and email. <strong>The email must be one listed at github.com/settings/emails</strong>; that is how GitHub knows the commits are yours. If it isn't listed there, your commits won't show up under your account, and your contributions to the group project won't be credited to you. Use your <strong>personal email</strong> (the primary one from Step 4): your commits stay linked to you after your student email expires.</p>
         <div class="cmd"><code data-cmd='git config --global user.name "Your Name"'>git config --global user.name "Your Name"</code><button type="button" class="copy-btn" data-copy='git config --global user.name "Your Name"'>Copy</button></div>
-        <div class="cmd"><code data-cmd='git config --global user.email "you@du.edu"'>git config --global user.email "you@du.edu"</code><button type="button" class="copy-btn" data-copy='git config --global user.email "you@du.edu"'>Copy</button></div>
+        <div class="cmd"><code data-cmd='git config --global user.email "you@example.com"'>git config --global user.email "you@example.com"</code><button type="button" class="copy-btn" data-copy='git config --global user.email "you@example.com"'>Copy</button></div>
+        <p class="verify-label">Tell Git how to combine your work with a teammate's (one time)</p>
+        <p class="verify-help">Paste this line too. When you and a teammate have both made commits, Git needs to know how to combine them, and without this setting <code>git pull</code> stops with an error instead of merging.</p>
+        <div class="cmd"><code data-cmd="git config --global pull.rebase false">git config --global pull.rebase false</code><button type="button" class="copy-btn" data-copy="git config --global pull.rebase false">Copy</button></div>
         <p class="verify-label">Verify</p>
         <div class="cmd"><code data-cmd="git --version">git --version</code><button type="button" class="copy-btn" data-copy="git --version">Copy</button></div>
         <p class="verify-help">A version number means you're done.</p>

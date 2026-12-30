@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Everyday Git Workflow · INFO 4360</title>
+<title>Everyday Git Workflow · Complex Data Analytics</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23a8681f'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' fill='white' text-anchor='middle'%3Ea%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@400;500;600;700&family=Public+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="style.css">
@@ -88,7 +88,7 @@
 <body>
 
 <header class="site-header">
-  <a class="brand" href="index.html">INFO 4360</a>
+  <a class="brand" href="index.html">Complex Data Analytics</a>
   <nav class="site-nav">
     <a href="index.html">Home</a>
     <a href="approach.html">Approach</a>
@@ -213,6 +213,15 @@ git show &lt;commit-hash&gt;     # one commit's full changes</code></pre>
   <p>This usually resolves on its own. If VS Code reports a <strong>merge conflict</strong> (the same lines changed in two different ways), it will mark the conflicting section in the file &mdash; resolve it by editing the file to keep the version you want, then repeat Steps 3 through 5 above.</p>
 
   <div class="concept-box">
+    <strong>A text editor opened after <code>git pull</code>?</strong> When Git combines your commits with your teammate's on the command line, it may open an editor asking for a merge message. The default message is fine; you just need to close the editor so Git can finish.
+    <ul>
+      <li><strong>A tab named <code>MERGE_MSG</code> opened in VS Code:</strong> close that tab. Git finishes the merge.</li>
+      <li><strong>The terminal filled with text and <code>~</code> symbols (this is Vim):</strong> type <code>:wq</code> and press <strong>Enter</strong>.</li>
+    </ul>
+    To skip the editor entirely, pull with <code>git pull --no-edit origin main</code>. Clicking <strong>Sync Changes</strong> in VS Code never opens an editor.
+  </div>
+
+  <div class="concept-box">
     <strong>Tip:</strong> pull before you start working, not just when a push fails. Running <code>git pull origin main</code> (or clicking <strong>Sync Changes</strong>) at the start of a session means you're always building on your teammate's latest work instead of finding out later. If VS Code asks whether it can periodically run <code>git fetch</code>, say yes &mdash; it's safe (it only checks GitHub for updates, it never changes your files) and it makes it obvious the moment your teammate has pushed something new.
   </div>
 
@@ -221,8 +230,9 @@ git show &lt;commit-hash&gt;     # one commit's full changes</code></pre>
   <p>If you still want it undone, use <strong>revert</strong>. It creates a new commit that reverses the old one, so the history stays intact and your teammate can see what happened.</p>
   <p>The simplest route is the command line in VS Code's terminal (<strong>Terminal &rarr; New Terminal</strong>), then click <strong>Sync Changes</strong> so the revert reaches GitHub.</p>
   <p class="verify-label" style="margin-top:1.25rem; font-weight:700;">Run:</p>
-  <pre><code>git revert &lt;commit-hash&gt;
+  <pre><code>git revert --no-edit &lt;commit-hash&gt;
 git push origin main</code></pre>
+  <p class="verify-help"><code>--no-edit</code> keeps Git from opening a text editor to ask for a commit message; it uses a standard "Revert ..." message instead.</p>
   <div class="concept-box">
     <strong>Avoid <code>git reset --hard</code>.</strong> It throws away local commits and uncommitted edits, and on a shared repo it can erase your teammate's work from your copy. Use revert instead.
   </div>
@@ -230,7 +240,7 @@ git push origin main</code></pre>
   <h2>Reverting to an Earlier Version</h2>
   <p>There are three common cases.</p>
   <ul>
-    <li><strong>Undo one whole commit:</strong> <code>git revert &lt;commit-hash&gt;</code>, as above.</li>
+    <li><strong>Undo one whole commit:</strong> <code>git revert --no-edit &lt;commit-hash&gt;</code>, as above.</li>
     <li><strong>Bring back one file as it was in an earlier commit:</strong> <code>git restore --source &lt;commit-hash&gt; -- filename.ipynb</code>. Then stage and commit the file like any other change.</li>
     <li><strong>Look at an old version without changing anything:</strong> <code>git show &lt;commit-hash&gt;:filename.ipynb</code>.</li>
   </ul>
@@ -278,7 +288,7 @@ git push origin main</code></pre>
 </main>
 
 <footer class="byline">
-  <span>INFO 4360 &middot; Computational Data Analytics &middot; University of Denver</span>
+  <span>Complex Data Analytics &middot; University of Denver</span>
   <span>Designed and taught by <a href="https://daniels.du.edu/directory/tianjie-deng/">Tianjie Deng</a></span>
 </footer>
 
