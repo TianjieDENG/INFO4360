@@ -88,21 +88,27 @@
     <strong>Why your own GitHub, not a course account:</strong> this repo lives under your personal GitHub account, not a class organization. That's deliberate &mdash; by the end of the term it should be something you'd link on a resume or portfolio, and it stays yours after the course ends.
   </div>
 
-  <h2>Before You Start</h2>
+  <h2 id="before-you-start">Before You Start</h2>
   <p>This guide assumes you've already completed the main <a href="setup.html">Environment Setup</a> guide, which covers:</p>
   <ul>
     <li>A GitHub account (Step 4)</li>
-    <li>Git installed, with your name and email configured (Step 5)</li>
+    <li>Git installed, with your name, email, and pull setting configured (Step 5)</li>
     <li>VS Code, which has Git support built in</li>
   </ul>
   <p>If any of those are missing, go do that first, then come back here.</p>
+
+  <div class="concept-box">
+    <strong>Quick check, especially if you skipped Step 5 at the start of the term:</strong> in VS Code's terminal, run
+    <pre><code>git config pull.rebase</code></pre>
+    It should print <code>false</code>. If it prints nothing, go back to <a href="setup.html">Environment Setup</a>, Step 5, and run the three setup lines there. Without this setting, getting your teammate's changes fails with an error the first time you've both made commits.
+  </div>
 
   <div class="step-card">
     <h2>Step 1: Create the Repository on GitHub</h2>
     <ol>
       <li>Go to <strong>github.com</strong> and sign in.</li>
       <li>Click the <strong>+</strong> icon in the top-right corner, then <strong>New repository</strong>.</li>
-      <li>Name it something clear, for example <code>info4360-project-yourteamname</code>.</li>
+      <li>Name it with your course number and team name, for example <code>info3400-project-yourteamname</code> or <code>info4360-project-yourteamname</code>.</li>
       <li>Leave visibility set to <strong>Public</strong>. This is what makes it a portfolio piece. (You can switch it to private later if you ever need to &mdash; <strong>Settings &rarr; General &rarr; Danger Zone &rarr; Change visibility</strong>.)</li>
       <li>Check <strong>Add a README file</strong>.</li>
       <li>Under <strong>Add .gitignore</strong>, select the <strong>Python</strong> template.</li>
@@ -118,16 +124,16 @@
   </div>
 
   <div class="step-card">
-    <h2>Step 2: Add Your Teammate as a Collaborator</h2>
+    <h2>Step 2: Add Your Teammates as Collaborators</h2>
     <p>Skip this step if you're working solo.</p>
     <ol>
       <li>On your new repo's page, click <strong>Settings</strong>.</li>
       <li>In the left sidebar, click <strong>Collaborators</strong>.</li>
-      <li>Click <strong>Add people</strong>, and enter your teammate's GitHub username or the email tied to their account.</li>
-      <li>Your teammate needs to accept the invite &mdash; check email or the notification bell on GitHub.</li>
+      <li>Click <strong>Add people</strong>, and enter a teammate's GitHub username or the email tied to their account. Repeat for each teammate.</li>
+      <li>Each teammate needs to accept the invite &mdash; check email or the notification bell on GitHub.</li>
     </ol>
     <div class="concept-box">
-      <strong>Only one of you created this repo &mdash; that's fine, but it matters how you commit.</strong> GitHub attributes each commit to whoever authored it, not to whoever owns the repo. So if the teammate who <em>didn't</em> create the repo clones it and pushes commits under their own GitHub account (using their own <code>git config user.name</code>/<code>user.email</code> from <a href="setup.html">Environment Setup</a>, Step 5), those commits show up on <em>their</em> contribution graph, in the repo's Contributors list, and they can pin this repo to their own profile &mdash; all regardless of who owns it. If one person does all the committing for both of you, only that person gets any of that credit. Both of you need to each clone the repo and commit from your own machine and account for this to work.
+      <strong>Only one of you created this repo &mdash; that's fine, but it matters how you commit.</strong> GitHub attributes each commit to whoever authored it, not to whoever owns the repo. So if a teammate who <em>didn't</em> create the repo clones it and pushes commits under their own GitHub account (using their own <code>git config user.name</code>/<code>user.email</code> from <a href="setup.html">Environment Setup</a>, Step 5), those commits show up on <em>their</em> contribution graph, in the repo's Contributors list, and they can pin this repo to their own profile &mdash; all regardless of who owns it. If one person does all the committing for the team, only that person gets any of that credit. Each of you needs to clone the repo and commit from your own machine and account for this to work.
     </div>
   </div>
 
@@ -199,7 +205,7 @@ git push origin main</code></pre>
     <ol>
       <li>Go back to your repository's page on github.com and refresh.</li>
       <li>You should see your commit message and a commit count greater than the automatic "Initial commit."</li>
-      <li><strong style="color:var(--critical, #b1382a); text-decoration:underline;">If you're on a team, the other teammate must complete the steps in the section below on their own machine, so everyone shows up in the repo's contributor history.</strong></li>
+      <li><strong style="color:var(--critical, #b1382a); text-decoration:underline;">If you're on a team, every other teammate must complete the steps in the section below on their own machine, so everyone shows up in the repo's contributor history.</strong></li>
     </ol>
   </div>
 
@@ -208,13 +214,13 @@ git push origin main</code></pre>
   </div>
 
   <div class="step-card">
-    <h2>If You're the Teammate Who Didn't Create the Repo</h2>
+    <h2>If You're a Teammate Who Didn't Create the Repo</h2>
     <p>You don't create a second repo. Work in the one your teammate made.</p>
     <ol>
       <li><strong>Accept the invite</strong> from Step 2 (check email or the GitHub notification bell). Pushing won't work until you do.</li>
       <li><strong>Create your repos folder</strong> on your own machine, using Step 3.</li>
       <li><strong>Clone the owner's repo</strong> using Step 4, with the HTTPS URL from your teammate's repo page, not one you create.</li>
-      <li><strong>Check your git identity</strong> is your own name and email from your GitHub account. Run <code>git config user.name</code> and <code>git config user.email</code> in the terminal to see them. This is what credits your commits to you.</li>
+      <li><strong>Check your git identity</strong> is your own name and email. Run <code>git config user.name</code> and <code>git config user.email</code> in the terminal to see them. The email must be one listed at <strong>github.com/settings/emails</strong>; that is what credits your commits to you. If it isn't, fix it with the email line in <a href="setup.html">Environment Setup</a>, Step 5.</li>
       <li><strong>Make a real first commit</strong> on your machine using Step 5, such as adding a line to the README. Don't just watch your teammate push.</li>
       <li><strong>Check the Contributors list</strong> on the repo's GitHub page. Your name should be there with your commits.</li>
     </ol>
@@ -260,7 +266,12 @@ venv/
   <p>Make sure you saved the file after editing it. Unsaved changes don't appear as changes to commit.</p>
 
   <h3>"Push rejected" when clicking Sync Changes</h3>
-  <p>Someone else &mdash; your teammate &mdash; pushed a commit first. Click <strong>Sync Changes</strong> again; VS Code will pull their changes and merge before pushing yours.</p>
+  <p>Someone else on your team pushed a commit first. Click <strong>Sync Changes</strong> again; VS Code will pull their changes and merge before pushing yours.</p>
+
+  <h3>"You have divergent branches" or "Need to specify how to reconcile divergent branches"</h3>
+  <p>You and a teammate both made commits, and Git doesn't know how to combine them because the pull setting isn't set. Run this once in the terminal, then pull or click <strong>Sync Changes</strong> again:</p>
+  <pre><code>git config --global pull.rebase false</code></pre>
+  <p>This is the same setting as in <a href="setup.html">Environment Setup</a>, Step 5. See the <a href="#before-you-start">Quick check</a> above.</p>
 
   <h3>Asked to sign in when pushing</h3>
   <p>Normal the first time. Follow the browser window that opens and authorize VS Code to access your GitHub account.</p>
